@@ -1,7 +1,7 @@
 /* 봄비네 — 오프라인 캐시 서비스워커
    홈 화면에 추가한 뒤 인터넷이 없어도 앱이 열리도록 핵심 파일을 미리 저장해 둡니다.
    파일을 고쳤을 때는 아래 CACHE 이름의 버전 숫자를 올려 주세요. */
-const CACHE = 'bombinet-v3';
+const CACHE = 'bombinet-v4';
 const CORE = [
   './',
   './index.html',
