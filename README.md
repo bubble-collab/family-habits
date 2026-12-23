@@ -1,4 +1,4 @@
-# 🎮 봄비네 — 가족용 게임형 생활습관 PWA (v4)
+# 🎮 봄비네 — 가족용 게임형 생활습관 PWA (v5)
 
 피클 앱이 없는 폰(아이폰 사파리 / 안드로이드 크롬)에서도 **브라우저 "홈 화면에 추가"** 로 앱처럼 설치해 쓰는
 **복셀(길건너 친구들 × 마인크래프트 느낌) 생활습관 기록 웹앱**입니다.
@@ -6,7 +6,7 @@
 모든 데이터는 그 폰의 `localStorage`에 저장됩니다.
 
 - 라이브: https://bubble-collab.github.io/family-habits/ (`main` & `gh-pages` 두 브랜치 모두 배포)
-- 앱 이름: **봄비네** (모든 화면·매니페스트·백업 파일명 통일, 서비스워커 캐시 `bombinet-v4`)
+- 앱 이름: **봄비네** (모든 화면·매니페스트·백업 파일명 통일, 서비스워커 캐시 `bombinet-v5`)
 
 ---
 
@@ -16,7 +16,7 @@
 |---|---|
 | `index.html` | PWA 본체 (모바일 390×844 기준, CSS·JS·Jua 폰트 서브셋 포함) |
 | `manifest.webmanifest` | 앱 이름 `봄비네` / `short_name` `봄비네`, `display: standalone` |
-| `sw.js` | 오프라인 캐시 서비스워커 — 캐시 이름 `bombinet-v4` (수정 시 버전 올리기) |
+| `sw.js` | 오프라인 캐시 서비스워커 — 캐시 이름 `bombinet-v5` (수정 시 버전 올리기) |
 | `fonts/jua-subset.woff2` | 화면 글자만 추린 Jua 서브셋 |
 | `icons/` | icon-192 · icon-512 · apple-touch-icon(180) |
 | `src/` | 원본 소스: `styles.css`, `world.js`(우리집 복셀 렌더러), `arcade.js`(미니게임 4종), `app.js`, `page.html`, `build.py`, `make_icons.py`, `verify.py` |
@@ -36,12 +36,23 @@
 | `preview-decor.png` | 우리집 꾸미기 편집 모드 (가구 이동·바닥/벽지·블록 팔레트) |
 | `preview-spelling.png` / `preview-spelling-done.png` | ✏️ 맞춤법 퀴즈 (2지선다 + 해설) / 5문제 결과 |
 | `preview-game-hub.png` | 오락실 허브 (⏱ 남은 시간 · 미니게임 4종) |
-| `preview-game-crossy.png` / `preview-game-stack.png` / `preview-game-whac.png` / `preview-game-pet.png` | 풀스크린 미니게임 4종 플레이 화면 |
+| `preview-game-crossy.png` / `preview-game-crossy-fixed.png` | 길건너 블록 점프 (하단 ◀ ▲ ▶ ▼ 버튼, 좌우 이동 확인) |
+| `preview-game-stack.png` / `preview-stack-high.png` | 블록 탑 쌓기 (고층 카메라 추적) |
+| `preview-game-pet.png` / `preview-game-pet-v5.png` | 고양이 키우기 (실사풍 스프라이트 + 아늑한 거실 배경) |
+| `preview-game-proverb.png` / `preview-game-proverb-answer.png` | 속담·사자성어 퀴즈 (문제·힌트·해설) |
+| `preview-village-4family.png` | 우리집 — 한봄·한비·엄마·아빠 4명이 함께 |
 | `preview-history.png` / `preview-allowance.png` | 기록 탭 · 용돈 통장 |
 | `preview-parents.png` / `preview-parents-full.png` | 부모님 모드 (승인 · 용돈 규칙 · 오락실 시간 · 입장 퀴즈 · 할 일/보상/가족 관리 · 백업) |
 | `preview-icon.png` | 홈 화면 아이콘 미리보기 |
 
 ---
+
+## v5 업데이트 요약
+- **길건너 블록 점프 좌우 이동 버그 수정**: iOS 사파리가 스와이프를 스크롤 제스처로 가로채 `pointercancel`을 보내던 문제를 고쳤어요(pointerdown/touchstart/touchmove `preventDefault` + pointer capture). 손가락이 14px만 움직여도 그 자리에서 방향 확정(최종 변위가 큰 축 판정) → 좌우 스와이프·◀ ▶ 버튼·▲ 앞으로·▼ 뒤로·키보드 화살표/WASD 모두 동작.
+- **고양이·강아지 키우기(구 복셀 펫)**: 실사풍 냥이·멍이 스프라이트(앉은 모습·행복·식사·자는 모습)와 아늑한 햇살 거실 배경(창가 커튼·캣타워·러그·화분·공)으로 개편.
+- **우리집 가족 4명 상시 출연**: 한봄 선택 시 한비가, 한비 선택 시 한봄이 자매 NPC로 집 안을 산책(자매 말풍선·겹침 방지·깊이 정렬).
+- **오늘의 입장 퀴즈 아이별 분리**: 한봄·한비가 같은 날에도 서로 다른 한자·영어 문제와 다른 보기 순서를 받아요(날짜+아이 시드, 45일 연속 겹침 0 검증).
+- **두더지(블록 팡팡) 제거 → 속담·사자성어 퀴즈 추가**: 초등 저학년 46문제(속담 22·사자성어 24), 5문제 라운드·전체/속담/사자성어 탭·💡 힌트·한 줄 해설·맞힌 만큼 코인.
 
 ## v4 업데이트 요약
 - **블록 탑 쌓기 카메라 버그 수정**: 고층에서 탑 꼭대기·움직이는 블록이 화면 위로 사라지던 문제를 고쳐, 몇 층이든 꼭대기가 캔버스 상단 약 40% 부근에 고정됩니다. 바닥·구름도 카메라와 함께 흘러 고층(30~50층+)에서도 자연스럽게 이어져요.
